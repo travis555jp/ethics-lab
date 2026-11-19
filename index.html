@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラボの一日 ― インターン前の研究倫理</title>
+<style>
+:root{
+  --paper:#fbfaf5; --grid:#e3e9f1; --ink:#1f3a5f; --ink2:#4a5d78; --red:#c8402f; --green:#2f7d5b;
+  --amber:#b7791f; --gray:#7d8794; --card:#ffffff; --line:#d5dbe3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  color:var(--ink); background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px; min-height:100vh; line-height:1.7; font-size:16px;
+}
+.wrap{max-width:560px;margin:0 auto;padding:12px 16px 120px}
+header{position:sticky;top:0;z-index:5;background:rgba(251,250,245,.94);backdrop-filter:blur(4px);border-bottom:2px solid var(--ink);margin:0 -16px 14px;padding:8px 16px}
+.hrow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2);font-weight:700;letter-spacing:.05em}
+.steps{display:flex;gap:4px;margin-top:6px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--ink)} .steps span.cur{background:var(--red)}
+h1{font-size:26px;line-height:1.35;margin:18px 0 6px}
+h2{font-size:20px;line-height:1.45;margin:6px 0 12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border:1.5px solid currentColor;border-radius:999px;margin-bottom:8px;letter-spacing:.05em}
+.tag.red{color:var(--red)} .tag.green{color:var(--green)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 0 var(--line)}
+.note{border-left:4px solid var(--ink);padding:4px 0 4px 12px;margin:10px 0;color:var(--ink2);font-size:15px}
+.muted{color:var(--gray);font-size:13px}
+.story p{margin:.4em 0}
+.say{background:#f1f4f8;border-radius:12px 12px 12px 2px;padding:10px 12px;margin:10px 0;font-size:15px}
+.say b{display:block;font-size:12px;color:var(--ink2)}
+.data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:8px 0;font-size:15px}
+.data td,.data th{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.data th{background:#f1f4f8;font-size:13px}
+.data .odd{color:var(--red);font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt b{display:inline-block;min-width:1.6em;color:var(--ink2)}
+.opt.sel{border-color:var(--ink);background:#eef3fa;box-shadow:inset 0 0 0 1px var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;color:inherit;cursor:pointer}
+.chip.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tri button{font:inherit;font-weight:800;font-size:18px;padding:16px 0;border-radius:12px;border:2.5px solid;cursor:pointer;background:#fff}
+.tri .w{color:#3b6ea5;border-color:#9fbbdc} .tri .g{color:#6b6f76;border-color:#b9bdc4} .tri .b{color:#222;border-color:#555}
+.tri .w.sel{background:#3b6ea5;color:#fff;border-color:#3b6ea5}
+.tri .g.sel{background:#8a8f97;color:#fff;border-color:#8a8f97}
+.tri .b.sel{background:#222;color:#fff;border-color:#222}
+.stmt{font-size:19px;font-weight:700;line-height:1.6;min-height:5.2em}
+.qno{font-size:13px;color:var(--ink2);font-weight:700}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.ok{background:#e8f4ee;border:1.5px solid #9cc9b2}
+.fb.ng{background:#fbecea;border:1.5px solid #e5aca4}
+.ans{font-weight:800}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(251,250,245,.96);border-top:1.5px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.navin{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;font:inherit;font-weight:800;font-size:16px;padding:14px 0;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{flex:0 0 84px;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.wait{text-align:center;padding:30px 10px}
+.wait .big{font-size:56px;line-height:1}
+.pause-grid{display:grid;gap:8px}
+.pz{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.pz .L{flex:0 0 40px;height:40px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.pz .t{font-size:12px;color:var(--ink2);font-weight:700}
+.pz .q{display:none;font-size:15px;margin-top:2px}
+.pz.open .q{display:block}
+.pz.open{border-color:var(--ink)}
+.mark{display:inline-block;font-weight:900;min-width:1.6em}
+.m-best{color:var(--green)} .m-ok{color:var(--amber)} .m-ng{color:var(--red)}
+.evalrow{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.evalrow:last-child{border-bottom:0}
+.script{background:#fffbe9;border:1.5px dashed var(--amber);border-radius:12px;padding:12px 14px;margin-top:10px}
+.script .t{font-size:12px;font-weight:800;color:var(--amber)}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{resize:none;height:84px}
+.result{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:16px;margin-top:8px}
+.result h3{margin:0 0 4px;font-size:16px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.rhead .who{font-weight:800;font-size:17px}
+.score{display:flex;align-items:center;gap:10px;font-size:15px;margin:6px 0}
+.score .n{font-size:26px;font-weight:900}
+.arrow{color:var(--red);font-weight:900}
+.oneline{font-size:18px;font-weight:800;border-top:2px solid var(--ink);margin-top:10px;padding-top:10px}
+.stamp{display:inline-block;border:2.5px solid var(--red);color:var(--red);font-weight:900;padding:2px 10px;border-radius:6px;transform:rotate(-6deg);font-size:13px}
+.lec-big{font-size:22px;font-weight:900;line-height:1.5}
+.ffp{display:grid;gap:8px;margin-top:8px}
+.ffp div{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}
+.ffp b{font-size:18px;margin-right:8px}
+.ffp small{display:block;color:var(--ink2);font-size:13px}
+.scale{display:flex;border-radius:10px;overflow:hidden;margin:10px 0;font-weight:800;text-align:center;font-size:14px}
+.scale div{flex:1;padding:10px 4px}
+.reset{background:none;border:0;color:var(--gray);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:24px}
+.modal{position:fixed;inset:0;background:rgba(20,30,45,.5);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.modal .card{max-width:360px;width:100%}
+.flexb{display:flex;gap:10px;margin-top:12px}
+.menu a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.menu a .st{font-size:12px;color:var(--gray);font-weight:700}
+.menu a.done{border-color:#9cc9b2}.menu a.done .st{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hrow"><span id="hLabel">ラボの一日</span><span id="hCount"></span></div>
+    <div class="steps" id="steps"></div>
+  </header>
+  <main id="main"></main>
+</div>
+<div class="navbar"><div class="navin">
+  <button class="btn ghost" id="backBtn">もどる</button>
+  <button class="btn" id="nextBtn">次へ</button>
+</div></div>
+
+<script>
+/* ================= データ ================= */
+const QUIZ = [
+  {s:"失敗した実験の結果も、ノートに「失敗」と書いて残した。", a:"w",
+   e:"失敗も大切な記録です。何がうまくいかなかったかが分かれば、次の実験や他の人の役に立ちます。"},
+  {s:"3回測定のうち、予想と合わない1回を、理由を記録せずに除いてグラフにした。", a:"b",
+   e:"都合の悪い値を根拠なく除くのは、結果を「真正でないものに加工」すること＝改ざんにつながります。"},
+  {s:"論文の文章を、出典を書かずに自分のレポートにそのまま使った。", a:"b",
+   e:"他人の文章を適切な表示なく使うのは盗用です。授業のレポートも研究活動の入り口です。"},
+  {s:"画像全体の明るさを均一に調整した。元画像は保存し、調整したことも記録した。", a:"w",
+   e:"全体に均一な調整で、元データを残し、記録していれば一般に問題ありません。一部だけ消す・足す・強調するのはNGです。"},
+  {s:"実験しなかった日の分を、他の日のデータを参考に作って埋めた。", a:"b",
+   e:"存在しないデータを作るのは捏造です。研究不正の中で最も重いものの一つです。"},
+  {s:"生成AIが書いた考察を、内容を確かめずにそのまま提出した。", a:"g",
+   e:"それだけで不正とは限りませんが、AIは誤りを含むことがあり、出典が不明な文が混ざることもあります。使い方のルールを確認し、自分で確かめることが必要です。"},
+  {s:"先輩が話していたアイデアを、自分が思いついたことにして発表した。", a:"b",
+   e:"盗用の対象には文章だけでなく「アイデア」も含まれます。誰の考えかを示しましょう。"},
+  {s:"実験ノートの書き間違いを、修正液で消して書き直した。", a:"g",
+   e:"不正ではありませんが、元の記録が見えなくなります。ノートは消さずに二重線で訂正し、元の記載が読めるようにするのが基本です。"}
+];
+const LABEL = {w:"白",g:"グレー",b:"黒"};
+
+const CASES = [
+  {
+    title:"1つだけ外れた値",
+    story:`
+      <p>インターン先の大学の研究室。あなたはタンパク質濃度を3回測定しました。</p>
+      <table class="data"><tr><th>1回目</th><th>2回目</th><th>3回目</th></tr>
+      <tr><td>0.52</td><td>0.55</td><td class="odd">0.81</td></tr></table>
+      <p class="muted">単位：mg/mL　明日の朝、先生にグラフを見せる予定。</p>
+      <div class="say"><b>院生の先輩</b>その3回目、ピペットミスでしょ。外しちゃえば？ きれいになるよ。</div>`,
+    opts:[
+      {k:"A",t:"先輩の言うとおり外して、2回分でグラフを作る",m:"ng"},
+      {k:"B",t:"3回分すべてを使ってグラフを作る",m:"ok"},
+      {k:"C",t:"気になった点をノートに書き、3回分の生データを持って先生に相談する",m:"best"},
+      {k:"D",t:"もう一度測って、良かった値だけを使う",m:"ng"}
+    ],
+    reasons:["グラフがきれいになる","先輩が言ったから","時間がない","あとで説明できる","生データが残る","先生が判断できる"],
+    pause:[
+      "「外す」と決める前に、いったん手を止めた？",
+      "外していいかを決められるのは、誰？",
+      "「ミスかもしれない」と「ミスだった」は同じ？",
+      "先生があとでこの判断を知ったら、どう思う？",
+      "外す理由を、ノートに書いて説明できる？"
+    ],
+    explain:`外れ値を除くこと自体は禁止ではありません。ただし<b>事前に決めた基準</b>、<b>理由の記録</b>、<b>除いたことの報告</b>が必要です。都合の悪い値を理由なく除くと、改ざんにつながります。「良い値だけ選ぶ」（D）も同じです。インターン生が一人で決めず、生データごと相談しましょう。`,
+    evals:{A:"根拠なく除く＝改ざんにつながる",B:"データは守れている。気になった点も伝えられるとなお良い",C:"データを守り、判断を決められる人に委ねている",D:"都合の良い値を選ぶのは改ざんにつながる"},
+    script:"3回中1回だけ値が離れていて、ピペット操作に不安がありました。生データはこれです。外すかどうか相談させてください。"
+  },
+  {
+    title:"ノートは後でまとめて",
+    story:`
+      <p>実験が立て込んだ日。実験ノートを書けないまま帰りました。</p>
+      <p>翌日、記憶をたよりに書こうとしたら、<b>2本目のチューブの反応時間が10分だったか15分だったか</b>思い出せません。</p>
+      <p class="muted">プロトコルでは「15分」と書かれています。</p>
+      <div class="say"><b>心の声</b>たぶん15分だったはず……。</div>`,
+    opts:[
+      {k:"A",t:"プロトコルどおり「15分」と書く",m:"ng"},
+      {k:"B",t:"「10分か15分か不明（翌日記入）」と正直に書く",m:"best"},
+      {k:"C",t:"思い出せないところは書かずに飛ばす",m:"ng"},
+      {k:"D",t:"前日の日付で、当日書いたように整えて書く",m:"ng"}
+    ],
+    reasons:["ノートがきれいに見える","たぶん15分だった","事実と違うことは書けない","あとで人が読む","怒られたくない","再現するのに必要"],
+    pause:[
+      "「たぶん」で書こうとしていない？",
+      "記録が抜けたとき、この研究室ではどう書くルール？",
+      "「やったこと」と「書いてあること」を分けて考えた？",
+      "1年後にこのノートを読む人は、何を信じる？",
+      "記入日と「不明」を書けば、説明できる？"
+    ],
+    explain:`実験ノートは「実際に何をしたか」の証拠です。記憶やプロトコルで埋めた値は、確かめていない記録＝<b>事実ではない記録</b>になります。分からないことは「分からない」と書くのが正しい記録です。記入日を書く、ボールペンで書く、消さずに二重線で訂正する、が基本です。`,
+    evals:{A:"確かめていない値を事実として書いてしまう",B:"事実と不明点を正直に残している",C:"抜けがあることすら分からなくなる",D:"記録した日を偽ることになる"},
+    script:"昨日のノートを書きそびれました。2本目の反応時間が10分か15分か確認できていません。結果の扱いを相談させてください。"
+  },
+  {
+    title:"AIで日報を楽に",
+    story:`
+      <p>インターン日報と考察の提出が、今夜締切。</p>
+      <p>無料の生成AIに、<b>今日の実験条件・データ表・研究室で配られた未発表のプロトコル</b>を貼り付ければ、考察まで書いてくれそうです。</p>
+      <div class="say"><b>同期のインターン生</b>みんなAIで書いてるよ。そのほうが文章うまいし。</div>`,
+    opts:[
+      {k:"A",t:"全部貼り付けて、出てきた文章をそのまま提出する",m:"ng"},
+      {k:"B",t:"全部貼り付けて、文章は自分で手直しして提出する",m:"ng"},
+      {k:"C",t:"入力してよい情報か担当者に確認し、AIの文は下書きとして自分で確かめて書く",m:"best"},
+      {k:"D",t:"AIは一切使わず、自分で書く",m:"ok"}
+    ],
+    reasons:["早く終わる","みんな使っている","データは研究室のもの","AIは間違えることがある","自分の考察じゃなくなる","ルールが分からない"],
+    pause:[
+      "貼り付ける前に、いったん手を止めた？",
+      "その情報は外に出していい？ 誰に聞けば分かる？",
+      "「AIを使うこと」と「情報を外に出すこと」を分けて考えた？",
+      "インターン先の先生がこの使い方を見たら、どう思う？",
+      "日報に「AIをどう使ったか」を書ける？"
+    ],
+    explain:`未発表のデータやプロトコルは研究室の財産で、インターン先では<b>守秘義務</b>があることがほとんどです。外部のAIサービスへの入力は「外に出す」ことです（Bのように手直ししても、出した情報は戻りません）。またAIの文章は誤りを含むことがあり、確かめずに出すと、理解していないことを自分の名前で出すことになります。使ってよいか・どこまでよいかは、インターン先のルールを確認しましょう。`,
+    evals:{A:"情報流出＋確かめていない文を自分の名前で出す",B:"手直ししても、入力した情報は外に出たまま",C:"ルールを確認し、AIを道具として使っている",D:"安全。ただしルールの範囲で上手に使う道もある"},
+    script:"日報の作成に生成AIを使ってもいいですか？ 使う場合は、実験データやプロトコルは入力しないようにします。"
+  }
+];
+const MARK = {best:{s:"◎",c:"m-best",l:"おすすめ"},ok:{s:"○",c:"m-ok",l:"OK"},ng:{s:"✕",c:"m-ng",l:"要注意"}};
+
+/* ================= パート構成（URLの #名前 で直接開く） ================= */
+const PARTS = [
+  {id:"check", no:"①", label:"直感チェック"},
+  {id:"case1", no:"②", label:"ケース1"},
+  {id:"case2", no:"③", label:"ケース2"},
+  {id:"case3", no:"④", label:"ケース3"},
+  {id:"retry", no:"⑤", label:"もう一度チェック"},
+  {id:"final", no:"⑥", label:"ONE LINE・提出"}
+];
+const PAGES = {};
+PAGES.check = QUIZ.map((q,i)=>({type:"quiz",round:1,i})).concat([{type:"end",sub:"答えはあとで。<br>スライドに戻ろう。"}]);
+CASES.forEach((c,ci)=>{
+  PAGES["case"+(ci+1)] = [
+    {type:"story",ci},
+    {type:"choice",ci,phase:"first"},
+    {type:"wait",msg:"班で話そう",sub:"自分の選択と理由を、となりの人に<b>ひとこと</b>で伝えよう。<br>先生の合図で次へ。"},
+    {type:"pause",ci},
+    {type:"choice",ci,phase:"second"},
+    {type:"explain",ci},
+    {type:"end",sub:"スライドに戻ろう。"}
+  ];
+});
+PAGES.retry = QUIZ.map((q,i)=>({type:"quiz",round:2,i})).concat([{type:"end",sub:"1回目と比べてどうだった？<br>スライドに戻ろう。"}]);
+PAGES.final = [{type:"oneline"},{type:"result"}];
+
+/* ================= 状態 ================= */
+const KEY="ethicslab_v2";
+let S = load() || fresh();
+let part = null;
+function fresh(){return {pos:{},done:{},name:"",q1:Array(QUIZ.length).fill(null),q2:Array(QUIZ.length).fill(null),
+  cases:CASES.map(()=>({first:null,firstR:null,second:null,secondR:null,open:[]})),one:""};}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.cases&&v.cases.length===CASES.length&&v.pos?v:null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const $=s=>document.querySelector(s);
+const main=$("#main"), nextBtn=$("#nextBtn"), backBtn=$("#backBtn"), navbar=document.querySelector(".navbar");
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function curIdx(){return S.pos[part]||0}
+function cur(){return PAGES[part][curIdx()]}
+
+/* ================= 描画 ================= */
+function route(){
+  const h=(location.hash||"").slice(1);
+  part = PAGES[h] ? h : null;
+  if(part && (S.pos[part]==null || S.pos[part]>=PAGES[part].length)) S.pos[part]=0;
+  render();
+}
+function render(){
+  const st=$("#steps"); st.innerHTML="";
+  PARTS.forEach(p=>{const s=document.createElement("span");if(S.done[p.id])s.className="on";if(p.id===part)s.className="cur";st.appendChild(s)});
+  if(!part){
+    $("#hLabel").textContent="ラボの一日"; $("#hCount").textContent="";
+    navbar.style.display="none"; main.innerHTML=vHome(); bindCommon(); window.scrollTo(0,0); return;
+  }
+  const P=PARTS.find(p=>p.id===part), pg=cur(), n=PAGES[part].length;
+  $("#hLabel").textContent=`${P.no} ${P.label}`;
+  $("#hCount").textContent = pg.type==="end"||pg.type==="result" ? "" : `${curIdx()+1} / ${n-(PAGES[part].at(-1).type==="end"?1:0)}`;
+  navbar.style.display = (pg.type==="end") ? "none" : "";
+  backBtn.style.visibility = curIdx()>0 ? "visible":"hidden";
+  nextBtn.textContent="次へ"; nextBtn.disabled=false;
+
+  let h="";
+  switch(pg.type){
+    case "quiz": h=vQuiz(pg); break;
+    case "wait": h=vWait(pg); break;
+    case "story": h=vStory(pg); break;
+    case "choice": h=vChoice(pg); break;
+    case "pause": h=vPause(pg); break;
+    case "explain": h=vExplain(pg); break;
+    case "end": h=vEnd(pg,P); break;
+    case "oneline": h=vOne(); break;
+    case "result": h=vResult(); break;
+  }
+  main.innerHTML=h;
+  bind(pg); bindCommon();
+  updateNext(pg);
+  window.scrollTo(0,0);
+}
+
+function vHome(){
+  return `
+  <span class="tag red">研究倫理 入門</span>
+  <h1>ラボの一日<br><span style="font-size:18px">― インターン前に知っておく研究倫理 ―</span></h1>
+  <div class="note">ふだんは、スライドのQRコードから各パートを開きます。<br>QRが読めないときは、ここから先生が言ったパートを開いてね。</div>
+  <div class="menu">
+    ${PARTS.map(p=>`<a href="#${p.id}" class="${S.done[p.id]?"done":""}"><span>${p.no} ${p.label}</span><span class="st">${S.done[p.id]?"完了":"未実施"}</span></a>`).join("")}
+  </div>
+  <div style="text-align:center"><button class="reset" id="resetLink">記録をすべて消して、はじめからやり直す</button></div>`;
+}
+
+function vEnd(pg,P){
+  S.done[part]=true; save();
+  // header bar refresh
+  const spans=document.querySelectorAll("#steps span"); const i=PARTS.findIndex(p=>p.id===part); if(spans[i]) spans[i].className="on cur";
+  return `<div class="wait"><div class="big">✅</div><h2>${P.no} ${P.label} 完了！</h2><p>${pg.sub}</p>
+  <p class="muted">前の画面を見直すときは<br><a href="javascript:void(0)" id="reviewLink" style="color:var(--ink2)">このパートを最初から見る</a></p></div>`;
+}
+
+function vQuiz(pg){
+  const arr = pg.round===1?S.q1:S.q2, v=arr[pg.i], q=QUIZ[pg.i];
+  let fb="";
+  if(pg.round===2 && v){
+    const ok = v===q.a;
+    fb=`<div class="fb ${ok?"ok":"ng"}"><span class="ans">${ok?"一致！":"考え方の例"}　答え：${LABEL[q.a]}</span><br>${q.e}</div>`;
+  }
+  const head = pg.round===1
+    ? `<p class="muted" style="margin:0">直感でOK。答えはあとで。</p>`
+    : `<p class="muted" style="margin:0">講義とケースをふまえて、もう一度。1回目：<b>${S.q1[pg.i]?LABEL[S.q1[pg.i]]:"―"}</b></p>`;
+  return `
+  ${head}
+  <div class="card">
+    <div class="qno">Q${pg.i+1} / ${QUIZ.length}　これは 白・グレー・黒 ？</div>
+    <div class="stmt">${q.s}</div>
+    <div class="tri">
+      ${["w","g","b"].map(k=>`<button class="${k}${v===k?" sel":""}" data-tri="${k}" ${pg.round===2&&v?"disabled":""}>${LABEL[k]}</button>`).join("")}
+    </div>
+    ${fb}
+  </div>`;
+}
+
+function vWait(pg){
+  return `<div class="wait"><div class="big">✋</div><h2>${pg.msg}</h2><p>${pg.sub}</p></div>`;
+}
+
+function vStory(pg){
+  const c=CASES[pg.ci];
+  return `<span class="tag red">CASE ${pg.ci+1}</span><h2>${c.title}</h2><div class="card story">${c.story}</div>
+  <p class="muted">次の画面で「あなたならどうする？」を選びます。</p>`;
+}
+
+function vChoice(pg){
+  const c=CASES[pg.ci], r=S.cases[pg.ci], first=pg.phase==="first";
+  const sel = first?r.first:r.second, rs = first?r.firstR:r.secondR;
+  const prev = !first ? `<div class="note">1回目の選択：<b>${r.first||"―"}</b>（理由：${esc(r.firstR||"―")}）<br>変えても、変えなくてもOK。</div>`:"";
+  return `
+  <span class="tag ${first?"red":"green"}">CASE ${pg.ci+1}　${first?"FIRST CHOICE":"SECOND CHOICE"}</span>
+  <h2>${first?"あなたならどうする？":"PAUSEをふまえて、もう一度。"}</h2>
+  ${prev}
+  ${c.opts.map(o=>`<button class="opt${sel===o.k?" sel":""}" data-opt="${o.k}"><b>${o.k}</b>${o.t}</button>`).join("")}
+  <p style="margin:18px 0 0;font-weight:800">いちばんの理由を<u>1つだけ</u></p>
+  <div class="chips">${c.reasons.map(x=>`<button class="chip${rs===x?" sel":""}" data-rs="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
+}
+
+function vPause(pg){
+  const c=CASES[pg.ci], r=S.cases[pg.ci];
+  const L=[["P","Pause 止まる"],["A","Ask 聞く"],["U","Unbundle 分ける"],["S","Seek another view 別の目"],["E","Explain & document 説明・記録"]];
+  return `
+  <span class="tag">CASE ${pg.ci+1}　PAUSE</span>
+  <h2>5つの問いを、タップして開こう</h2>
+  <div class="pause-grid">
+  ${L.map((l,i)=>`<button class="pz${r.open.includes(i)?" open":""}" data-pz="${i}"><div class="L">${l[0]}</div><div><div class="t">${esc(l[1])}</div><div class="q">${c.pause[i]}</div></div></button>`).join("")}
+  </div>
+  <p class="muted">全部開くと次へ進めます。班で1つ選んで話してもOK。</p>`;
+}
+
+function markOf(c,k){const o=c.opts.find(o=>o.k===k);return o?MARK[o.m]:{s:"",c:""}}
+function vExplain(pg){
+  const c=CASES[pg.ci], r=S.cases[pg.ci];
+  const f=markOf(c,r.first), s=markOf(c,r.second);
+  return `
+  <span class="tag green">CASE ${pg.ci+1}　解説</span>
+  <h2>${c.title}</h2>
+  <div class="card">
+    <div class="score">あなた：<b>${r.first||"―"}</b> <span class="mark ${f.c}">${f.s}</span><span class="arrow">→</span><b>${r.second||"―"}</b> <span class="mark ${s.c}">${s.s}</span></div>
+  </div>
+  <div class="card">
+    ${c.opts.map(o=>{const mk=MARK[o.m];return `<div class="evalrow"><span class="mark ${mk.c}">${mk.s}</span><div><b>${o.k}</b> ${o.t}<br><span class="muted">${c.evals[o.k]}</span></div></div>`}).join("")}
+  </div>
+  <div class="card"><p style="margin:0">${c.explain}</p>
+    <div class="script"><div class="t">💬 現場で使えるひとこと</div>「${c.script}」</div>
+  </div>`;
+}
+
+function vOne(){
+  return `
+  <span class="tag red">ONE LINE</span>
+  <h2>インターン先で、私が守ること。</h2>
+  <p class="muted">ひとことでOK（40字まで）。下の例を使ってもいいよ。</p>
+  <textarea id="one" maxlength="40" placeholder="例）迷ったら一人で決めずに聞く">${esc(S.one)}</textarea>
+  <div class="chips">
+    ${["迷ったら一人で決めずに聞く","データは消さずに全部残す","分からないことは分からないと書く","AIに入れる前にルールを確認する","ミスはすぐに報告する"].map(x=>`<button class="chip" data-ex="${esc(x)}">${esc(x)}</button>`).join("")}
+  </div>
+  <label class="muted" for="nm" style="display:block;margin-top:18px">学籍番号・名前（結果カードに表示）</label>
+  <input type="text" id="nm" maxlength="30" placeholder="例）25B012 バイオ太郎" value="${esc(S.name)}">`;
+}
+
+function vResult(){
+  const c1=S.q1.filter((v,i)=>v===QUIZ[i].a).length, c2=S.q2.filter((v,i)=>v===QUIZ[i].a).length;
+  const n1=S.q1.filter(Boolean).length, n2=S.q2.filter(Boolean).length;
+  const d=new Date(), ds=`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
+  S.done.final=true; save();
+  return `
+  <p class="muted" style="margin:0">📸 この画面をスクリーンショットして提出してね。</p>
+  <div class="result" id="resultCard">
+    <div class="rhead"><div><div class="muted" style="font-size:12px">ラボの一日 ― 研究倫理</div><div class="who">${esc(S.name||"（名前未入力）")}</div></div><div style="text-align:right"><span class="stamp">COMPLETE</span><div class="muted" style="font-size:12px">${ds}</div></div></div>
+    <h3>白・グレー・黒チェック</h3>
+    <div class="score">1回目 <span class="n">${n1?c1:"―"}</span>/8 <span class="arrow">→</span> 2回目 <span class="n">${n2?c2:"―"}</span>/8</div>
+    <h3 style="margin-top:10px">ケースの選択</h3>
+    ${CASES.map((c,i)=>{const r=S.cases[i];const f=markOf(c,r.first),s=markOf(c,r.second);
+      return `<div class="evalrow"><div style="flex:1"><b>${i+1}. ${c.title}</b><br><span class="muted">理由：${esc(r.secondR||"―")}</span></div><div style="white-space:nowrap">${r.first||"―"}<span class="mark ${f.c}">${f.s}</span><span class="arrow">→</span>${r.second||"―"}<span class="mark ${s.c}">${s.s}</span></div></div>`}).join("")}
+    <div class="oneline"><span class="muted" style="font-size:12px;font-weight:700">ONE LINE　インターン先で私が守ること</span><br>${esc(S.one||"―")}</div>
+  </div>
+  <div class="flexb"><button class="btn ghost" style="flex:1" id="copyBtn">テキストでコピー</button></div>`;
+}
+
+/* ================= 操作 ================= */
+function go(d){const n=curIdx()+d; if(n>=0&&n<PAGES[part].length){S.pos[part]=n;save();render();}}
+function bindCommon(){
+  const rl=$("#resetLink"); if(rl) rl.onclick=askReset;
+  const rv=$("#reviewLink"); if(rv) rv.onclick=()=>{S.pos[part]=0;save();render();};
+}
+function bind(pg){
+  const nm=$("#nm"); if(nm) nm.addEventListener("input",e=>{S.name=e.target.value;save()});
+  document.querySelectorAll("[data-tri]").forEach(b=>b.onclick=()=>{
+    (pg.round===1?S.q1:S.q2)[pg.i]=b.dataset.tri; save();
+    if(pg.round===1){ render(); setTimeout(()=>go(1),220); }
+    else render();
+  });
+  document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{
+    const r=S.cases[pg.ci]; if(pg.phase==="first") r.first=b.dataset.opt; else r.second=b.dataset.opt; save(); refreshSel(pg);
+  });
+  document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{
+    const r=S.cases[pg.ci]; if(pg.phase==="first") r.firstR=b.dataset.rs; else r.secondR=b.dataset.rs; save(); refreshSel(pg);
+  });
+  document.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{
+    const r=S.cases[pg.ci], i=+b.dataset.pz; if(!r.open.includes(i)) r.open.push(i); b.classList.add("open"); save(); updateNext(pg);
+  });
+  const one=$("#one"); if(one) one.addEventListener("input",e=>{S.one=e.target.value;save();updateNext(pg)});
+  document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{S.one=b.dataset.ex;save();$("#one").value=S.one;updateNext(pg)});
+  const cp=$("#copyBtn"); if(cp) cp.onclick=copyText;
+}
+function refreshSel(pg){
+  const r=S.cases[pg.ci], o=pg.phase==="first"?r.first:r.second, rs=pg.phase==="first"?r.firstR:r.secondR;
+  document.querySelectorAll("[data-opt]").forEach(b=>b.classList.toggle("sel",b.dataset.opt===o));
+  document.querySelectorAll("[data-rs]").forEach(b=>b.classList.toggle("sel",b.dataset.rs===rs));
+  updateNext(pg);
+}
+function updateNext(pg){
+  let ok=true;
+  if(pg.type==="quiz") ok = !!(pg.round===1?S.q1:S.q2)[pg.i];
+  if(pg.type==="choice"){const r=S.cases[pg.ci]; ok = pg.phase==="first" ? !!(r.first&&r.firstR) : !!(r.second&&r.secondR);}
+  if(pg.type==="pause") ok = S.cases[pg.ci].open.length>=5;
+  if(pg.type==="oneline"){ ok = S.one.trim().length>0; nextBtn.textContent="結果カードを出す"; }
+  nextBtn.style.display = pg.type==="result" ? "none" : "";
+  nextBtn.disabled=!ok;
+}
+nextBtn.onclick=()=>go(1);
+backBtn.onclick=()=>go(-1);
+
+function askReset(){
+  const m=document.createElement("div"); m.className="modal";
+  m.innerHTML=`<div class="card"><b>はじめからやり直しますか？</b><p class="muted">入力した内容はすべて消えます。</p><div class="flexb"><button class="btn ghost" style="flex:1" id="mNo">やめる</button><button class="btn" style="background:var(--red);border-color:var(--red)" id="mYes">やり直す</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("#mNo").onclick=()=>m.remove();
+  m.querySelector("#mYes").onclick=()=>{S=fresh();save();m.remove();render();};
+}
+function copyText(){
+  const c1=S.q1.filter((v,i)=>v===QUIZ[i].a).length, c2=S.q2.filter((v,i)=>v===QUIZ[i].a).length;
+  const lines=[`【ラボの一日】${S.name}`,`白グレー黒：${c1}/8 → ${c2}/8`];
+  CASES.forEach((c,i)=>{const r=S.cases[i];lines.push(`ケース${i+1}：${r.first||"―"}→${r.second||"―"}（理由：${r.secondR||"―"}）`)});
+  lines.push(`ONE LINE：${S.one}`);
+  const t=lines.join("\n"), btn=$("#copyBtn");
+  const done=()=>{btn.textContent="コピーしました";setTimeout(()=>btn.textContent="テキストでコピー",1500)};
+  try{ navigator.clipboard.writeText(t).then(done,()=>fallback(t,done)); }catch(e){ fallback(t,done); }
+}
+function fallback(t,done){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();done();}catch(e){}}
+
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
