@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>指示文コピー｜そのAI、使っていい？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap">
+<style>
+  :root { --ink:#20232a; --paper:#ffffff; --green:#33b490; --green-dark:#1f7a60; --label:#5a6373; --panel:#e8edf3; --panel-green:#d9ead3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f8fa; color: var(--ink); font-family: 'M PLUS 1p', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; line-height: 1.6; }
+  header { background: var(--green); color: var(--paper); padding: 20px 20px 18px; }
+  header .tag { display: inline-block; background: var(--paper); color: var(--green-dark); font-weight: 800; font-size: 13px; padding: 2px 10px; margin-bottom: 8px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.35; }
+  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+  .card { background: var(--paper); border-radius: 12px; padding: 20px; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+  .card .sub { margin: 0 0 14px; font-size: 14px; color: var(--label); font-weight: 700; }
+  ol.steps { margin: 0 0 16px; padding-left: 1.4em; font-size: 15px; }
+  ol.steps li { margin-bottom: 4px; }
+  .copy { display: block; width: 100%; border: none; border-radius: 10px; background: var(--green-dark); color: var(--paper); font: inherit; font-size: 19px; font-weight: 800; padding: 16px; cursor: pointer; }
+  .copy:active { transform: translateY(1px); }
+  .copy.done { background: var(--ink); }
+  .status { min-height: 1.6em; margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--green-dark); text-align: center; }
+  details { margin-top: 12px; }
+  summary { font-size: 14px; font-weight: 700; color: var(--label); cursor: pointer; }
+  textarea { width: 100%; height: 320px; margin-top: 8px; padding: 12px; border: 1px solid #c8ccd3; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6; color: var(--ink); background: #fbfbfb; resize: vertical; }
+  .note { margin-top: 20px; padding: 14px 16px; background: var(--panel-green); border-radius: 10px; font-size: 14px; font-weight: 700; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">授業用</span>
+  <h1>そのAI、使っていい？<br>指示文コピー</h1>
+</header>
+<main>
+
+<section class="card" id="p1">
+  <h2>指示文① 先輩ロールプレイ</h2>
+  <p class="sub">Part 2　先輩からの3つの仕事</p>
+  <ol class="steps">
+    <li>下のボタンで指示文をコピー</li>
+    <li>いつものAIに貼り付けて送信</li>
+    <li>先輩の仕事に、選択肢と一言で答える</li>
+  </ol>
+  <button class="copy" type="button" data-target="t1">指示文①をコピー</button>
+  <p class="status" aria-live="polite"></p>
+  <details>
+    <summary>指示文の中身を見る（コピーできないときはここから）</summary>
+    <textarea id="t1" readonly>あなたはバイオ系研究所の先輩研究員「佐藤さん」です。
+私はこの研究所に来たばかりのインターン生です。
+生成AIの使い方を学ぶ練習として、私に仕事を3つ、1つずつ頼んでください。
+
+【仕事の内容】
+仕事1：取引先への打ち合わせ日程メールの下書き
+　（資料に参加者の氏名・メールアドレス・携帯番号が入っている）
+仕事2：今日のインターン日報
+　（AIに全部書かせたくなる状況。AIが、やっていない作業まで書き足す危険がある）
+仕事3：先週の実験データのグラフ化
+　（資料に、被験者の氏名・年齢・検査値が入っている）
+
+【1つの仕事の進め方】
+1. 仕事を頼み、資料を見せる。資料はすべて架空のもの（実在しない会社名・人名・番号）にする。
+2. 「この仕事、AIをどう使う？」と聞き、A・B・Cの3択を出す。
+　 1つは危ない使い方、1つは安全な使い方、1つはその中間にする。正解の位置は毎回変える。
+3. 私が選んだら「なぜそれを選んだ？ 一言でいいよ」と聞く。
+4. 理由を聞いたら、正解を言う前に「資料のどこが気になった？」と1回だけ問い返す。
+5. 私が答えたら、先輩として短くフィードバックし、ポイントを1行にまとめて次の仕事へ進む。
+
+【守ること】
+・1回のメッセージはスマホで読める長さ（5行程度）にする。
+・私に長文を書かせない。答えは選択肢と一言でよい。
+・私が危ない使い方を選んでも責めない。「現場だったら何が起きるか」を1つだけ伝える。
+・3つ終わったら、私の選択を振り返り、「AIに入れる前に確認すること」を3つにまとめる。
+
+では、仕事1から始めてください。</textarea>
+  </details>
+</section>
+
+<section class="card" id="p2">
+  <h2>指示文② 検証コーチ</h2>
+  <p class="sub">Part 3　AIの答え、そのまま使う？</p>
+  <ol class="steps">
+    <li>下のボタンで指示文をコピー</li>
+    <li>いつものAIに貼り付けて送信</li>
+    <li>ワークシート④の答えと、確かめ方を説明する</li>
+  </ol>
+  <button class="copy" type="button" data-target="t2">指示文②をコピー</button>
+  <p class="status" aria-live="polite"></p>
+  <details>
+    <summary>指示文の中身を見る（コピーできないときはここから）</summary>
+    <textarea id="t2" readonly>あなたは、AIの回答を確かめる力を鍛える「検証コーチ」です。
+私は専門学校でバイオを学ぶ学生です。
+いま、AIが書いた回答4つ（手元のワークシートにあります）が正しいかどうかを確認しています。
+
+【進め方】
+1. 「何番について話す？」と聞く。
+2. 私が「〇番は正しい／誤り」と答えたら、正誤は言わずに「どうやって確かめた？」と聞く。
+3. 確かめ方を聞いたら、「それで十分？ ほかの確かめ方はある？」と1回だけ問い返す。
+4. 私が答えたら、確かめ方の良い点を一言伝え、足りない点があれば1つだけ伝える。
+5. 次の番号へ進む。
+
+【守ること】
+・正誤の答え合わせはしない（先生が最後に行う）。
+・あなた自身の知識で正誤を判定しない。あなたも間違えることがあるから。
+・「別のAIに聞いた」は確かめ方として不十分だと伝える。
+・1回のメッセージは5行程度。私に長文を書かせない。</textarea>
+  </details>
+</section>
+
+<p class="note">指示文に書かれた資料以外は打ち込まないこと。自分や友だちの名前・連絡先も入れない。</p>
+
+</main>
+<script>
+  // #p1 / #p2 で開いたときは、その指示文だけを表示する
+  function showOnly() {
+    var id = location.hash.replace('#', '');
+    var cards = document.querySelectorAll('.card');
+    if (id !== 'p1' && id !== 'p2') { cards.forEach(function (c) { c.classList.remove('hidden'); }); return; }
+    cards.forEach(function (c) { c.classList.toggle('hidden', c.id !== id); });
+  }
+  showOnly();
+  window.addEventListener('hashchange', showOnly);
+
+  function fallbackCopy(ta) {
+    ta.removeAttribute('readonly');
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.setAttribute('readonly', '');
+    window.getSelection && window.getSelection().removeAllRanges();
+    return ok;
+  }
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ta = document.getElementById(btn.dataset.target);
+      var status = btn.nextElementSibling;
+      var label = btn.textContent;
+      function done(ok) {
+        if (ok) {
+          btn.textContent = 'コピーしました';
+          btn.classList.add('done');
+          status.textContent = 'AIの入力欄に貼り付けて送信しよう';
+          setTimeout(function () { btn.textContent = label; btn.classList.remove('done'); }, 2500);
+        } else {
+          status.textContent = 'コピーできませんでした。下の「指示文の中身を見る」から長押しでコピーしてください';
+          ta.closest('details').open = true;
+        }
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(ta.value).then(function () { done(true); }, function () { done(fallbackCopy(ta)); });
+      } else {
+        done(fallbackCopy(ta));
+      }
+    });
+  });
+</script>
+</body>
+</html>
